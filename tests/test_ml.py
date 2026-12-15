@@ -51,3 +51,10 @@ def test_split_and_scale_fits_scaler_on_training_rows_only():
     assert (len(a), len(b), sum(d)) == (30, 10, 3)
     # if the scaler saw only the training rows, the training means are exactly 0
     assert [round(v, 6) for v in a.mean(axis=0)] == [0.0, 0.0]
+
+
+
+
+def test_apply_threshold_custom_threshold():
+    assert ml_utils.apply_threshold([0.2, 0.5, 0.71]) == [0, 1, 1]
+    assert ml_utils.apply_threshold([0.3, 0.29], 0.3) == [1, 0] 
